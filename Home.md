@@ -24,9 +24,8 @@ cd /你的网站目录  例：cd /www/wwwroot/你的网站目录
 yum update
 yum install git -y
 git clone -b master https://github.com/NimaQu/ss-panel-v3-mod_Uim.git tmp && mv tmp/.git . && rm -rf tmp && git reset --hard
-chown -R root:root *
-chmod -R 755 *
-chown -R www:www storage
+chown -R www:www *
+chmod -R 755  storage
 php composer.phar install
 ```
 ### 移除防跨目录移除工具(lnmp用户)
