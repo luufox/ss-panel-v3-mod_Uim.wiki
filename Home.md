@@ -116,3 +116,39 @@ php xcat initdownload         //下载ssr程式
 */1 * * * * php /网站目录/xcat syncvpn
 */1 * * * * php -n /网站目录/xcat syncnas
 ```
+后端手动对接
+软件安装
+```
+wget https://github.com/jedisct1/libsodium/releases/download/1.0.16/libsodium-1.0.16.tar.gz
+tar xf libsodium-1.0.16.tar.gz && cd libsodium-1.0.16
+./configure && make -j2 && make install
+echo /usr/local/lib > /etc/ld.so.conf.d/usr_local_lib.conf
+ldconfig
+
+cd /root
+apt update
+apt install python-setuptools -y
+easy_install pip
+git clone -b manyuser https://github.com/NimaQu/shadowsocks.git
+cd shadowsocks
+pip install -r requirements.txt
+cp apiconfig.py userapiconfig.py
+cp config.json user-config.json
+```
+数据库对接
+修改 NOTE_ID ， API_INTERFACE 为 glzjinmod， Mysql 设置
+```
+vi userapiconfig.py
+```
+
+检查是否对接成功
+```
+python server.py
+```
+输出以下信息表示对接成功，否则对接失败。对接失败请重新修改 userapiconfig.py
+
+
+确认没问题后运行即可
+```
+./run.sh
+```
