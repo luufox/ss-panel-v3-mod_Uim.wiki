@@ -152,3 +152,23 @@ python server.py
 ```
 ./run.sh
 ```
+systemctl 脚本
+/usr/lib/systemd/system/ssr_node.service
+/sys/fs/cgroup/systemd/system.slice/ssr_node.service
+```
+[Unit]
+Description=Shadowsocksr Node Service
+After=rc-local.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+ExecStart=/usr/bin/nohup /usr/bin/python /root/shadowsocks/server.py m>> /var/log/ssserver.log 2>&1 &
+ExecStop=/usr/bin/bash /root/shadowsocks/stop.sh
+Restart=always
+LimitNOFILE=512000
+
+[Install]
+WantedBy=multi-user.target
+```
